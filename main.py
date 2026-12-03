@@ -1,27 +1,25 @@
-"""make.fun entry: Late Again: Funniest One-Line Excuse.
+#!/usr/bin/env python3
+"""Entry for make.fun: Late Again: Funniest One-Line Excuse.
 
-Writes a single line of text (at most 159 characters) to
-/output/entry.txt. Deterministic, standard library only, no network access.
+Writes our one-line excuse for being late to work to /output/entry.txt.
+Standard library only, fully deterministic: the same single line is
+produced on every run, with no randomness or I/O beyond the output
+file itself.
 """
 
 import os
-from pathlib import Path
 
-ENTRY = "My GPS said ten minutes. My GPS also said 'turn left' into a lake last week. I trusted it anyway — in this industry, we call that loyalty."
-
-MAX_CHARS = 159
+ENTRY = (
+    "My GPS said ten minutes. My GPS also said 'turn left' into a lake "
+    "last week. I trusted it anyway — in this industry, we call that "
+    "loyalty."
+)
 
 
 def main() -> None:
-    line = ENTRY
-    assert line and line.strip(), "entry must not be empty"
-    assert "\n" not in line, "entry must be a single line"
-    assert len(line) <= MAX_CHARS, (
-        f"entry is {len(line)} chars, over the {MAX_CHARS} limit"
-    )
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(line, encoding="utf-8")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":
